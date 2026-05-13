@@ -1,0 +1,44 @@
+# The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
+#блок настройки запуска
+run = "python3 main.py" # команда для запуска приложения
+
+# The primary language of the repl. There can be others, though!
+# блок определения языка и точки входа
+language = "python3" # язык программирования
+entrypoint = "main.py" # главный файл приложения
+# A list of globs that specify which files and directories should
+# be hidden in the workspace.
+# блок скрытых файлов и папок
+hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"] # исключения из интерфейса
+# блок модулей окружения
+modules = ["python-3.10"] # версия Python
+
+# Specifies which nix channel to use when building the environment.
+# блок nix-пакетов
+[nix]
+channel = "stable-22_11" # канал поставки Nix
+packages = ["gdb"] # дополнительные пакеты (отладчик GDB)
+# блок переменных окружения
+[env] # (пусто – переменные не заданы)
+
+# Enable unit tests. This is only supported for a few languages.
+# блок настройки юнит-тестов
+[unitTest]
+language = "python3" # язык для тестирования
+
+# These are the files that need to be preserved when this 
+# language template is used as the base language template
+# for Python repos imported from GitHub
+# блок требований для импорта из github
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix", ".config", "venv"]
+# блок настройки развертывания
+[deployment]
+run = ["sh", "-c", "python3 main.py"] # команда развёртывания 
+# блок проброса портов
+[[ports]]
+localPort = 5000 # внутренний порт приложения
+externalPort = 80 # внешний порт (доступный по HTTP)
+# блок режима эксперта
+[agent]
+expertMode = true # включение расширенных возможностей
